@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 import { navItems, profile } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
@@ -11,6 +11,9 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
   const [open, setOpen] = useState(false);
+  const scrollTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(scrollTimer.current), []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -47,6 +50,24 @@ export function Nav() {
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
+
+  const handleMobileNav = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    event.preventDefault();
+    setOpen(false);
+    // Release the scroll lock before scrolling; otherwise the anchor jump is
+    // ignored while the open menu locks the page.
+    document.body.style.overflow = "";
+    const target = document.getElementById(id);
+    if (!target) return;
+    window.clearTimeout(scrollTimer.current);
+    // Wait for the closing menu animation to finish first: motion measures its
+    // collapsing height and restores the old scroll position while doing so,
+    // which would otherwise cancel the jump to the section.
+    scrollTimer.current = window.setTimeout(() => {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.pushState(null, "", `#${id}`);
+    }, 500);
+  };
 
   return (
     <header
@@ -130,7 +151,7 @@ export function Nav() {
                 >
                   <a
                     href={`#${item.id}`}
-                    onClick={() => setOpen(false)}
+                    onClick={(event) => handleMobileNav(event, item.id)}
                     className={cn(
                       "flex items-center justify-between border-b border-line/60 py-4 font-display text-lg",
                       active === item.id ? "text-cyan" : "text-foreground",
