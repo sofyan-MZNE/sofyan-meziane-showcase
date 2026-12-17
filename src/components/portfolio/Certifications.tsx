@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Award, ImageIcon } from "lucide-react";
+import { Award } from "lucide-react";
 
 import { certifications } from "@/data/portfolio";
 
@@ -39,10 +39,6 @@ export function Certifications() {
                     name={c.icon}
                     className="h-10 w-auto max-w-24 text-foreground/80 transition-transform duration-500 ease-out-expo group-hover:scale-110"
                   />
-                  <p className="flex items-center gap-2 font-mono text-[0.65rem] tracking-wide text-dim">
-                    <ImageIcon className="size-3.5" />
-                    Certificate image to be added
-                  </p>
                 </div>
               </div>
               <div className="flex flex-1 flex-col p-6 pt-4 sm:p-8 sm:pt-5">
