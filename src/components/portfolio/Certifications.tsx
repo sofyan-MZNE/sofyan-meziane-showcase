@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Award } from "lucide-react";
+import { ArrowUpRight, Award } from "lucide-react";
 
 import { certifications } from "@/data/portfolio";
 
@@ -18,8 +18,6 @@ export function Certifications() {
           Foundations, <span className="text-gradient">formally recognized</span>.
         </>
       }
-      className="bg-deep/60"
-      backdrop={<div className="bg-grid-fine mask-fade-y absolute inset-0" />}
     >
       <motion.ul
         variants={stagger(0, 0.12)}
@@ -30,16 +28,18 @@ export function Certifications() {
       >
         {certifications.map((c) => (
           <motion.li key={c.number} variants={fadeUp}>
-            <article className="gradient-border group panel relative flex h-full flex-col overflow-hidden rounded-2xl transition-transform duration-500 ease-out-expo hover:-translate-y-1.5">
-              {/* certificate preview placeholder */}
-              <div className="relative m-3 overflow-hidden rounded-xl border border-dashed border-line-strong bg-deep">
-                <div aria-hidden="true" className="bg-hatch absolute inset-0" />
-                <div className="relative flex aspect-[16/8] flex-col items-center justify-center gap-4 p-6 text-center">
-                  <BrandIcon
-                    name={c.icon}
-                    className="h-10 w-auto max-w-24 text-foreground/80 transition-transform duration-500 ease-out-expo group-hover:scale-110"
-                  />
-                </div>
+            <a
+              href={c.credlyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${c.title} by ${c.issuer} on Credly (opens in a new tab)`}
+              className="gradient-border group panel relative flex h-full flex-col overflow-hidden rounded-2xl transition-transform duration-500 ease-out-expo motion-safe:hover:-translate-y-1"
+            >
+              <div className="relative m-3 grid h-36 place-items-center overflow-hidden rounded-xl border border-line bg-deep sm:h-44">
+                <BrandIcon
+                  name={c.icon}
+                  className={`relative transition-transform duration-500 motion-safe:group-hover:scale-105 ${c.icon === "ibm" ? "size-32 text-[#78a9ff] sm:size-40" : "size-28 text-[#30c5f5] sm:size-36"}`}
+                />
               </div>
               <div className="flex flex-1 flex-col p-6 pt-4 sm:p-8 sm:pt-5">
                 <div className="flex items-center justify-between">
@@ -58,7 +58,10 @@ export function Certifications() {
                   </div>
                 </dl>
               </div>
-            </article>
+              <span className="mx-6 mb-6 inline-flex items-center gap-2 self-start text-sm font-medium text-cyan group-hover:underline sm:mx-8 sm:mb-8">
+                View on Credly <ArrowUpRight aria-hidden="true" className="size-4" />
+              </span>
+            </a>
           </motion.li>
         ))}
       </motion.ul>

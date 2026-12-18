@@ -1,6 +1,6 @@
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { Menu, X } from "lucide-react";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { navItems, profile } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
@@ -11,9 +11,7 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
   const [open, setOpen] = useState(false);
-  const scrollTimer = useRef<number | undefined>(undefined);
-
-  useEffect(() => () => window.clearTimeout(scrollTimer.current), []);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -40,44 +38,44 @@ export function Nav() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const close = () => setOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        close();
+        toggle.current?.focus();
+      }
     };
-    document.body.style.overflow = "hidden";
+    desktop.addEventListener("change", close);
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      desktop.removeEventListener("change", close);
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
-  const handleMobileNav = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
-    event.preventDefault();
-    setOpen(false);
-    // Release the scroll lock before scrolling; otherwise the anchor jump is
-    // ignored while the open menu locks the page.
-    document.body.style.overflow = "";
-    const target = document.getElementById(id);
-    if (!target) return;
-    window.clearTimeout(scrollTimer.current);
-    // Wait for the closing menu animation to finish first: motion measures its
-    // collapsing height and restores the old scroll position while doing so,
-    // which would otherwise cancel the jump to the section.
-    scrollTimer.current = window.setTimeout(() => {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      window.history.pushState(null, "", `#${id}`);
-    }, 500);
-  };
-
   return (
     <header
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-500",
-        scrolled || open ? "border-line bg-background/85 backdrop-blur-md" : "border-transparent bg-transparent",
+        scrolled || open
+          ? "border-line bg-background/85 backdrop-blur-md"
+          : "border-transparent bg-transparent",
       )}
     >
-      <div data-build="" className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
-        <a href="#top" aria-label={`${profile.name} — back to top`} className="group flex items-center gap-3">
+      <div
+        data-build=""
+        className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8"
+      >
+        <a
+          href="#top"
+          onClick={() => setOpen(false)}
+          aria-label={`${profile.name} — back to top`}
+          className="group flex items-center gap-3"
+        >
           <span className="grid size-9 place-items-center rounded-lg border border-line-strong bg-deep font-mono text-sm text-cyan transition-colors duration-300 group-hover:border-cyan/60">
             {">_"}
           </span>
@@ -120,6 +118,7 @@ export function Nav() {
 
         <button
           type="button"
+          ref={toggle}
           className="grid size-11 cursor-pointer place-items-center rounded-lg border border-line text-foreground lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -130,42 +129,31 @@ export function Nav() {
         </button>
       </div>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.nav
-            id="mobile-menu"
-            aria-label="Mobile"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.45, ease: EASE }}
-            className="overflow-hidden border-t border-line lg:hidden"
-          >
-            <ul className="mx-auto flex max-w-7xl flex-col px-5 py-4 sm:px-8">
-              {navItems.map((item, i) => (
-                <motion.li
-                  key={item.id}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4, ease: EASE, delay: 0.04 * i }}
-                >
-                  <a
-                    href={`#${item.id}`}
-                    onClick={(event) => handleMobileNav(event, item.id)}
-                    className={cn(
-                      "flex items-center justify-between border-b border-line/60 py-4 font-display text-lg",
-                      active === item.id ? "text-cyan" : "text-foreground",
-                    )}
-                  >
-                    {item.label}
-                    <span className="font-mono text-xs text-dim">{String(i + 1).padStart(2, "0")}</span>
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-          </motion.nav>
-        ) : null}
-      </AnimatePresence>
+      <nav
+        hidden={!open}
+        id="mobile-menu"
+        aria-label="Mobile"
+        className="max-h-[calc(100dvh-4.125rem)] overflow-y-auto overscroll-contain border-t border-line bg-background lg:hidden"
+      >
+        <ul className="mx-auto flex max-w-7xl flex-col px-5 py-4 sm:px-8">
+          {navItems.map((item, i) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                onClick={() => setOpen(false)}
+                aria-current={active === item.id ? "location" : undefined}
+                className={cn(
+                  "flex items-center justify-between border-b border-line/60 py-4 font-display text-lg",
+                  active === item.id ? "text-cyan" : "text-foreground",
+                )}
+              >
+                {item.label}
+                <span className="font-mono text-xs text-dim">{String(i + 1).padStart(2, "0")}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }

@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MotionConfig } from "motion/react";
 
 import { About } from "@/components/portfolio/About";
-import { AmbientLight } from "@/components/portfolio/AmbientLight";
 import { Certifications } from "@/components/portfolio/Certifications";
 import { ConstructionOverlay } from "@/components/portfolio/ConstructionOverlay";
 import { Contact } from "@/components/portfolio/Contact";
@@ -45,7 +44,6 @@ function Index() {
       >
         Skip to content
       </a>
-      <AmbientLight />
       <ConstructionOverlay />
       <Nav />
       <main className="relative z-10">

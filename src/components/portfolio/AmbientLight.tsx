@@ -38,7 +38,7 @@ export function AmbientLight() {
         className="size-[640px] rounded-full opacity-0 transition-[transform,opacity] duration-700 ease-out will-change-transform"
         style={{
           background:
-            "radial-gradient(circle, color-mix(in oklab, var(--cyan) 9%, transparent), color-mix(in oklab, var(--violet) 4%, transparent) 45%, transparent 70%)",
+            "radial-gradient(circle, color-mix(in oklab, var(--cyan) 4%, transparent), color-mix(in oklab, var(--violet) 2%, transparent) 45%, transparent 70%)",
         }}
       />
     </div>

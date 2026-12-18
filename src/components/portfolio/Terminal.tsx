@@ -19,7 +19,12 @@ interface Line {
   pause: number;
 }
 
-const line = (kind: Kind, segments: Segment[], speed = 26, pause = 320): Line => ({ kind, segments, speed, pause });
+const line = (kind: Kind, segments: Segment[], speed = 26, pause = 320): Line => ({
+  kind,
+  segments,
+  speed,
+  pause,
+});
 
 const LINES: Line[] = [
   line("heading", [{ text: "SYSTEM INITIALIZATION" }], 34, 420),
@@ -33,7 +38,10 @@ const LINES: Line[] = [
   line("command", [{ text: "$ ", className: "text-success" }, { text: "whoami" }], 95, 420),
   line(
     "identity",
-    [{ text: "sofyan meziane : " }, { text: "Pentester", className: "font-semibold text-violet-soft" }],
+    [
+      { text: "Sofyan Meziane : " },
+      { text: "Pentester", className: "font-semibold text-violet-soft" },
+    ],
     0,
     520,
   ),
@@ -58,7 +66,7 @@ const kindClass: Record<Kind, string> = {
 
 const lengthOf = (l: Line) => l.segments.reduce((n, s) => n + s.text.length, 0);
 
-const START_DELAY = 1500;
+const START_DELAY = 300;
 
 /**
  * Decorative terminal. It types its content once and then stays as it is:
@@ -105,7 +113,6 @@ export function Terminal({ className }: { className?: string }) {
       aria-label={`Terminal window showing: ${FULL_TEXT.replace(/\n/g, ". ")}`}
       className={cn(
         "group/terminal relative w-full rounded-2xl border border-line-strong bg-deep",
-        "shadow-[0_40px_120px_-40px_var(--cyan),0_30px_60px_-30px_oklch(0.1_0.03_264)]",
         "transition-[transform,border-color,box-shadow] duration-500 ease-out-expo",
         "hover:-translate-y-1 hover:border-cyan/50",
         done && "animate-online",
@@ -124,21 +131,19 @@ export function Terminal({ className }: { className?: string }) {
         </div>
         <div className="flex min-w-0 flex-1 items-center justify-center gap-2 font-mono text-xs text-muted-foreground">
           <TerminalIcon className="size-3.5 shrink-0 text-cyan" strokeWidth={2.2} />
-          <span className="truncate">sofy@portfolio:~</span>
+          <span className="truncate">sofyan@portfolio:~</span>
         </div>
         <div className="flex items-center gap-2 font-mono text-[0.65rem] text-dim">
           <span className="hidden sm:inline">bash · 80×24</span>
-          <span className={cn("size-1.5 rounded-full", done ? "bg-success" : "bg-warn animate-blink")} />
+          <span
+            className={cn("size-1.5 rounded-full", done ? "bg-success" : "bg-warn animate-blink")}
+          />
         </div>
       </div>
 
       {/* Body */}
       <div aria-hidden="true" className="relative overflow-hidden rounded-b-2xl">
-        <div className="bg-grid-fine absolute inset-0 opacity-70" />
-        <div className="scanlines absolute inset-0" />
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sheen bg-linear-to-r from-transparent via-foreground/[0.035] to-transparent" />
-
-        <div className="relative flex gap-4 px-4 py-6 font-mono text-[0.78rem] leading-7 sm:px-6 sm:py-8 sm:text-sm sm:leading-8">
+        <div className="relative flex gap-4 px-4 py-6 font-mono text-[clamp(0.6875rem,3.45vw,0.8125rem)] leading-7 sm:px-6 sm:py-8 sm:text-sm sm:leading-8">
           {/* Line numbers */}
           <div className="hidden flex-col text-right text-dim/60 select-none sm:flex">
             {LINES.map((l, i) => (
@@ -150,7 +155,12 @@ export function Terminal({ className }: { className?: string }) {
 
           <div className="min-w-0 flex-1">
             {LINES.map((l, i) => {
-              const state = done || i < lineIndex ? "done" : i === lineIndex && chars >= 0 ? "active" : "pending";
+              const state =
+                done || i < lineIndex
+                  ? "done"
+                  : i === lineIndex && chars >= 0
+                    ? "active"
+                    : "pending";
               if (l.kind === "rule") {
                 return (
                   <div key={i} className="flex h-4 items-center">
@@ -166,7 +176,8 @@ export function Terminal({ className }: { className?: string }) {
               if (l.kind === "gap") return <div key={i} className="h-7 sm:h-8" />;
 
               const total = lengthOf(l);
-              const shown = state === "done" ? total : state === "active" ? (l.speed === 0 ? total : chars) : 0;
+              const shown =
+                state === "done" ? total : state === "active" ? (l.speed === 0 ? total : chars) : 0;
               const typing = state === "active" && l.speed > 0 && shown < total;
               let remaining = shown;
               let cursorPlaced = false;

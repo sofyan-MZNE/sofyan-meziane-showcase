@@ -20,13 +20,6 @@ export function Labs() {
         </>
       }
       lead={labs.description}
-      className="bg-deep/60"
-      backdrop={
-        <>
-          <div className="bg-dots mask-fade-y absolute inset-0 opacity-50" />
-          <div className="absolute bottom-[-20%] left-[30%] size-[520px] rounded-full bg-cyan/6 blur-[130px]" />
-        </>
-      }
     >
       <motion.ul
         variants={stagger(0, 0.09)}
@@ -44,10 +37,6 @@ export function Labs() {
               style={{ "--brand": `var(--brand-${p.id})` } as CSSProperties}
               className="group panel relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition-[transform,border-color] duration-500 ease-out-expo hover:-translate-y-1.5 hover:border-(--brand)/50"
             >
-              <span
-                aria-hidden="true"
-                className="absolute -top-20 -right-20 size-48 rounded-full bg-(--brand) opacity-[0.07] blur-3xl transition-opacity duration-500 group-hover:opacity-20"
-              />
               <span
                 aria-hidden="true"
                 className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-(--brand) transition-transform duration-700 ease-out-expo group-hover:scale-x-100"

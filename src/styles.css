@@ -102,19 +102,19 @@
   --radius: 0.875rem;
 
   /* Palette */
-  --deep: oklch(0.183 0.031 263.4);
-  --surface: oklch(0.223 0.04 262.5);
-  --elevated: oklch(0.26 0.046 259.1);
+  --deep: var(--background);
+  --surface: #070707;
+  --elevated: #101010;
   --cyan: oklch(0.754 0.139 232.7);
   --cyan-bright: oklch(0.797 0.134 211.5);
   --blue: oklch(0.714 0.143 254.6);
   --violet: oklch(0.68 0.158 276.9);
   --violet-soft: oklch(0.709 0.159 293.5);
-  --dim: oklch(0.554 0.041 257.4);
+  --dim: oklch(0.69 0.035 257.4);
   --success: oklch(0.773 0.153 163.2);
   --danger: oklch(0.711 0.166 22.2);
   --warn: oklch(0.837 0.164 84.4);
-  --line: oklch(0.754 0.139 232.7 / 12%);
+  --line: oklch(0.754 0.139 232.7 / 19%);
   --line-strong: oklch(0.754 0.139 232.7 / 28%);
 
   /* Brand-inspired accents for the lab platforms */
@@ -124,12 +124,17 @@
   --brand-ps: oklch(0.71 0.18 42);
 
   /* Effects */
-  --gradient-accent: linear-gradient(100deg, var(--cyan-bright), var(--blue) 45%, var(--violet-soft));
-  --shadow-glow: 0 0 0 1px var(--line), 0 30px 80px -30px oklch(0.754 0.139 232.7 / 35%);
+  --gradient-accent: linear-gradient(
+    100deg,
+    var(--cyan-bright),
+    var(--blue) 45%,
+    var(--violet-soft)
+  );
+  --shadow-glow: 0 0 0 1px var(--line), 0 30px 80px -30px oklch(0.754 0.139 232.7 / 18%);
   --shadow-card: 0 24px 60px -32px oklch(0.1 0.03 264 / 90%);
 
   /* Semantic (shadcn) tokens */
-  --background: oklch(0.15 0.021 264.3);
+  --background: #000000;
   --foreground: oklch(0.968 0.007 247.9);
   --card: var(--surface);
   --card-foreground: var(--foreground);
@@ -170,7 +175,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4rem;
     overflow-x: clip;
   }
 
@@ -254,13 +259,8 @@
 
 /* ---------- Surfaces ---------- */
 @utility panel {
-  background-image: linear-gradient(
-    180deg,
-    oklch(0.26 0.046 259.1 / 55%),
-    oklch(0.223 0.04 262.5 / 55%)
-  );
+  background-color: var(--background);
   border: 1px solid var(--line);
-  box-shadow: var(--shadow-card);
 }
 
 /* Animated gradient border, revealed on hover / focus. */
@@ -423,5 +423,71 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Only move the relevant parts of each technical illustration. */
+@media (prefers-reduced-motion: no-preference) {
+  .diagram-flow {
+    animation: diagram-flow 2s linear infinite;
+  }
+  .diagram-face-scan {
+    animation: diagram-face-scan 3.4s linear infinite;
+  }
+  .diagram-pulse {
+    animation: diagram-pulse 3s ease-in-out infinite;
+  }
+  .diagram-lift {
+    animation: diagram-lift 4s ease-in-out infinite;
+  }
+  .diagram-rotate {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: diagram-rotate 22s linear infinite;
+  }
+  .diagram-bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: diagram-bar 4s ease-in-out infinite;
+  }
+}
+@keyframes diagram-flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+@keyframes diagram-face-scan {
+  0% {
+    transform: translateY(-68px);
+    opacity: 0;
+  }
+  9%,
+  81% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translateY(68px);
+    opacity: 0;
+  }
+}
+@keyframes diagram-pulse {
+  50% {
+    opacity: 0.38;
+  }
+}
+@keyframes diagram-lift {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes diagram-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes diagram-bar {
+  50% {
+    transform: scaleY(0.7);
   }
 }

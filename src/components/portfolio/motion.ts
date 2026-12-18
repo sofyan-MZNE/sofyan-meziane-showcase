@@ -5,12 +5,12 @@ export const EASE = [0.16, 1, 0.3, 1] as const;
 
 export const transition = {
   fast: { duration: 0.35, ease: EASE },
-  base: { duration: 0.7, ease: EASE },
+  base: { duration: 0.5, ease: EASE },
   slow: { duration: 1, ease: EASE },
 } satisfies Record<string, Transition>;
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 0, y: 16 },
   show: { opacity: 1, y: 0, transition: transition.base },
 };
 

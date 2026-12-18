@@ -27,7 +27,8 @@ export function Skills() {
     const i = skillCategories.findIndex((c) => c.id === activeId);
     let next = i;
     if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % skillCategories.length;
-    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + skillCategories.length) % skillCategories.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp")
+      next = (i - 1 + skillCategories.length) % skillCategories.length;
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = skillCategories.length - 1;
     else return;
@@ -50,13 +51,6 @@ export function Skills() {
         </>
       }
       lead="Explore the technologies I work with, grouped by domain."
-      className="bg-deep/60"
-      backdrop={
-        <>
-          <div className="bg-hatch mask-fade-y absolute inset-0" />
-          <div className="absolute top-[-10%] right-[-8%] size-[520px] rounded-full bg-cyan/8 blur-[120px]" />
-        </>
-      }
     >
       <motion.div
         variants={fadeUp}
@@ -122,7 +116,6 @@ export function Skills() {
           tabIndex={0}
           className="panel relative min-h-[340px] overflow-hidden rounded-2xl p-6 sm:p-10"
         >
-          <div aria-hidden="true" className="bg-grid-fine absolute inset-0 opacity-50" />
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id}

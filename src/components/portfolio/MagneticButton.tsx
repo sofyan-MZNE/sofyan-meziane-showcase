@@ -18,8 +18,7 @@ type Props =
   | (BaseProps & { onClick: () => void; href?: never; external?: never });
 
 const styles: Record<Variant, string> = {
-  primary:
-    "bg-primary text-primary-foreground shadow-[0_10px_40px_-12px_var(--cyan)] hover:bg-cyan-bright",
+  primary: "bg-primary text-primary-foreground hover:bg-cyan-bright",
   outline:
     "gradient-border border border-line-strong bg-surface/60 text-foreground hover:bg-elevated/70",
   ghost: "gradient-border border border-line text-muted-foreground hover:text-foreground",

@@ -16,30 +16,23 @@ const accentText: Record<ProjectAccent, string> = {
   blue: "text-blue",
 };
 
-const accentWash: Record<ProjectAccent, string> = {
-  cyan: "from-cyan/12",
-  violet: "from-violet-soft/12",
-  blue: "from-blue/12",
-};
+// Two feature cards followed by three compact cards per group.
+const spans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
 
-/** Grid rhythm: 2 wide / 3 even / 2 wide (mirrored) / 2 even. */
-const spans = [
-  "lg:col-span-7",
-  "lg:col-span-5",
-  "lg:col-span-4",
-  "lg:col-span-4",
-  "lg:col-span-4",
-  "lg:col-span-5",
-  "lg:col-span-7",
-  "lg:col-span-6",
-  "lg:col-span-6",
-];
-
-function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
+function ProjectCard({
+  project,
+  index,
+  onOpen,
+}: {
+  project: Project;
+  index: number;
+  onOpen: () => void;
+}) {
   const reduce = useReducedMotion();
   const rx = useSpring(useMotionValue(0), { stiffness: 180, damping: 20 });
   const ry = useSpring(useMotionValue(0), { stiffness: 180, damping: 20 });
-  const wide = index === 0 || index === 6;
+  const position = index % spans.length;
+  const wide = position === 0;
 
   const onMove = (e: PointerEvent<HTMLButtonElement>) => {
     const el = e.currentTarget;
@@ -63,7 +56,7 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
       whileInView={{ opacity: 1, y: 0 }}
       viewport={viewportOnce}
       transition={{ duration: 0.8, ease: EASE, delay: (index % 3) * 0.08 }}
-      className={cn("[perspective:1200px]", spans[index] ?? "lg:col-span-4")}
+      className={cn("[perspective:1200px]", spans[position])}
     >
       <motion.button
         type="button"
@@ -72,27 +65,25 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
         onPointerLeave={onLeave}
         style={{ rotateX: rx, rotateY: ry }}
         whileTap={{ scale: 0.985 }}
-        aria-label={`${project.title} — view details`}
+        aria-label={`Project ${project.number} — ${project.title} — view details`}
         data-build=""
         className={cn(
           "gradient-border spotlight group panel relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl text-left",
           "transition-shadow duration-500 hover:shadow-[0_40px_80px_-40px_var(--cyan)]",
-          wide && "sm:flex-row",
+          wide && "lg:flex-row",
         )}
       >
         {/* visual */}
         <div
           className={cn(
-            "relative overflow-hidden bg-linear-to-br to-transparent",
-            accentWash[project.accent],
+            "relative w-full overflow-hidden",
             accentText[project.accent],
-            wide ? "sm:w-[46%] sm:shrink-0" : "",
+            wide ? "lg:w-[42%] lg:shrink-0" : "",
           )}
         >
-          <div className={cn("absolute inset-0", index % 3 === 0 ? "bg-grid-fine" : index % 3 === 1 ? "bg-dots" : "bg-hatch")} />
           <ProjectVisual
             kind={project.visual}
-            className="relative aspect-[16/9] h-full w-full p-4 transition-transform duration-700 ease-out-expo group-hover:scale-[1.07]"
+            className="relative aspect-[16/9] h-full w-full p-4 transition-transform duration-700 ease-out-expo motion-safe:group-hover:scale-[1.07]"
           />
           <span className="absolute top-4 left-5 font-mono text-xs tracking-widest text-foreground/70">
             {project.number}
@@ -100,11 +91,20 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
         </div>
 
         {/* copy */}
-        <div className="relative flex flex-1 flex-col p-6 sm:p-7">
-          <p className={cn("eyebrow mb-3 text-[0.62rem] leading-relaxed", accentText[project.accent])}>
+        <div
+          className={cn("relative flex flex-1 flex-col p-6 sm:p-7", wide && "lg:justify-center")}
+        >
+          <p
+            className={cn(
+              "eyebrow mb-3 text-[0.62rem] leading-relaxed",
+              accentText[project.accent],
+            )}
+          >
             {project.categories.join(" / ")}
           </p>
-          <h3 className="text-xl leading-snug font-semibold text-balance sm:text-[1.4rem]">{project.title}</h3>
+          <h3 className="text-xl leading-snug font-semibold text-balance sm:text-[1.4rem]">
+            {project.title}
+          </h3>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
           <div className="mt-5 flex flex-wrap gap-1.5">
             {project.stack.slice(0, wide ? 6 : 4).map((t, i) => (
@@ -120,7 +120,12 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
               <Tag className="text-dim">+{project.stack.length - (wide ? 6 : 4)}</Tag>
             ) : null}
           </div>
-          <span className="mt-auto flex items-center gap-2 pt-7 text-sm font-medium text-foreground">
+          <span
+            className={cn(
+              "mt-auto flex items-center gap-2 pt-7 text-sm font-medium text-foreground",
+              wide && "lg:mt-0",
+            )}
+          >
             View Details
             <ArrowUpRight className="size-4 text-cyan transition-transform duration-300 ease-out-expo group-hover:translate-x-1 group-hover:-translate-y-1" />
             <span className="ml-2 h-px flex-1 origin-left scale-x-0 bg-linear-to-r from-cyan/60 to-transparent transition-transform duration-500 ease-out-expo group-hover:scale-x-100" />
@@ -134,17 +139,33 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
 function ProjectDetails({ project }: { project: Project }) {
   return (
     <>
-      <div className={cn("relative overflow-hidden border-b border-line bg-linear-to-br to-transparent", accentWash[project.accent], accentText[project.accent])}>
-        <div className="bg-grid-fine absolute inset-0" />
-        <ProjectVisual kind={project.visual} className="relative mx-auto h-44 w-full max-w-md p-4 sm:h-56" />
+      <div
+        className={cn("relative overflow-hidden border-b border-line", accentText[project.accent])}
+      >
+        <ProjectVisual
+          kind={project.visual}
+          className="relative mx-auto h-44 w-full max-w-md p-4 sm:h-56"
+        />
       </div>
       <div className="p-6 sm:p-10">
-        <p className={cn("eyebrow mb-3 text-[0.65rem] leading-relaxed", accentText[project.accent])}>
+        <p
+          className={cn("eyebrow mb-3 text-[0.65rem] leading-relaxed", accentText[project.accent])}
+        >
           Project {project.number} — {project.categories.join(" / ")}
         </p>
         <DialogTitle className="font-display text-2xl leading-tight font-semibold text-balance sm:text-3xl">
           {project.title}
         </DialogTitle>
+        {project.repository && (
+          <a
+            className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-cyan hover:underline"
+            href={project.repository}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View on GitHub <ArrowUpRight aria-hidden="true" className="size-4" />
+          </a>
+        )}
         <DialogDescription asChild>
           <div className="mt-5 space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
             {project.body.map((p) => (
@@ -161,7 +182,12 @@ function ProjectDetails({ project }: { project: Project }) {
                 <ul className="space-y-2.5 text-sm text-muted-foreground">
                   {group.items.map((item) => (
                     <li key={item} className="flex gap-3">
-                      <span className={cn("mt-2 size-1 shrink-0 rounded-full bg-current", accentText[project.accent])} />
+                      <span
+                        className={cn(
+                          "mt-2 size-1 shrink-0 rounded-full bg-current",
+                          accentText[project.accent],
+                        )}
+                      />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -203,13 +229,6 @@ export function Projects() {
         </>
       }
       lead="Academic, internship and personal projects across security, AI, cloud and data engineering. Open any card for the full breakdown."
-      backdrop={
-        <>
-          <div className="bg-grid mask-fade-y absolute inset-0 opacity-60" />
-          <div className="absolute top-[20%] left-[-10%] size-[560px] rounded-full bg-blue/6 blur-[130px]" />
-          <div className="absolute right-[-10%] bottom-[10%] size-[520px] rounded-full bg-violet/8 blur-[130px]" />
-        </>
-      }
     >
       <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
         {projects.map((p, i) => (

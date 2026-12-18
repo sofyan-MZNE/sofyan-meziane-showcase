@@ -12,26 +12,23 @@ interface SectionProps {
   title: ReactNode;
   lead?: string;
   children: ReactNode;
-  /** Decorative background layer for this section. */
-  backdrop?: ReactNode;
   className?: string;
 }
 
-export function Section({ id, index, eyebrow, title, lead, children, backdrop, className }: SectionProps) {
+export function Section({ id, index, eyebrow, title, lead, children, className }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn("relative isolate py-24 sm:py-32", className)}>
-      {backdrop ? (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          {backdrop}
-        </div>
-      ) : null}
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={cn("relative isolate py-16 sm:py-20 lg:py-24", className)}
+    >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <motion.header
           variants={stagger()}
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="mb-14 max-w-3xl sm:mb-20"
+          className="mb-8 max-w-4xl sm:mb-12"
         >
           <motion.div variants={fadeUp} className="mb-6 flex items-center gap-4">
             <span className="eyebrow text-cyan">{index}</span>
@@ -48,14 +45,14 @@ export function Section({ id, index, eyebrow, title, lead, children, backdrop, c
           <motion.h2
             id={`${id}-title`}
             variants={fadeUp}
-            className="text-3xl leading-[1.08] font-semibold text-balance sm:text-5xl"
+            className="text-3xl leading-[1.12] font-semibold text-balance sm:text-4xl lg:text-5xl"
           >
             {title}
           </motion.h2>
           {lead ? (
             <motion.p
               variants={fadeUp}
-              className="mt-6 max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg"
+              className="mt-4 max-w-3xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg"
             >
               {lead}
             </motion.p>

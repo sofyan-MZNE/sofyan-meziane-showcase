@@ -4,7 +4,11 @@ export const profile = {
   name: "Sofyan Meziane",
   title: "Cybersecurity & AI Engineering Student",
   location: "Béni Mellal, Morocco",
-  headline: ["Building Secure Systems.", "Exploring Vulnerabilities.", "Engineering Intelligent Solutions."],
+  headline: [
+    "Building Secure Systems.",
+    "Exploring Vulnerabilities.",
+    "Engineering Intelligent Solutions.",
+  ],
   description:
     "Focused on offensive security, penetration testing, cloud technologies, and AI-driven solutions. Constantly learning through practical labs, CTF competitions, and technical projects.",
   status: "Currently learning & building",
@@ -35,15 +39,18 @@ export const about = {
   panel: [
     {
       label: "Professional profile",
-      value: "Aspiring penetration tester, actively building practical experience through labs, CTFs and projects.",
+      value:
+        "Aspiring penetration tester, actively building practical experience through labs, CTFs and projects.",
     },
     {
       label: "Academic background",
-      value: "Engineering Cycle — Cybersecurity and Artificial Intelligence, ENSA Béni Mellal, Université Sultan Moulay Slimane.",
+      value:
+        "Engineering Cycle — Cybersecurity and Artificial Intelligence, ENSA Béni Mellal, Université Sultan Moulay Slimane.",
     },
     {
       label: "Current learning direction",
-      value: "Penetration testing and application / infrastructure security, complemented by AI and cloud technologies.",
+      value:
+        "Penetration testing and application / infrastructure security, complemented by AI and cloud technologies.",
     },
   ],
   interests: [
@@ -130,6 +137,7 @@ export const skillCategories: ReadonlyArray<{
 ];
 
 export type ProjectVisualKind =
+  | "vision"
   | "rag"
   | "audit"
   | "pqc"
@@ -145,6 +153,7 @@ export type ProjectAccent = "cyan" | "violet" | "blue";
 export interface Project {
   id: string;
   number: string;
+  repository?: string;
   title: string;
   categories: readonly string[];
   visual: ProjectVisualKind;
@@ -155,10 +164,40 @@ export interface Project {
   stack: readonly string[];
 }
 
-export const projects: readonly Project[] = [
+const projectEntries: readonly Omit<Project, "number">[] = [
+  {
+    id: "driver-drowsiness",
+    title: "Driver Drowsiness Detection System",
+    categories: ["Computer Vision", "Artificial Intelligence"],
+    visual: "vision",
+    accent: "cyan",
+    repository: "https://github.com/neriona-pixel/drowsiness-detection",
+    summary:
+      "A computer vision module that processes webcam frames to prepare eye images for a CNN and facial measurements for the decision module.",
+    body: [
+      "The module uses MediaPipe FaceLandmarker to locate the driver’s face and identify landmarks around the eyes and mouth in each webcam frame.",
+      "If no face is detected, the module flags the face as absent and returns no eye or mouth measurements and no eye images for that frame.",
+    ],
+    groups: [
+      {
+        label: "Facial measurements",
+        items: [
+          "Eye Aspect Ratio (EAR) measures eye openness. The module averages the values for both eyes.",
+          "Mouth Aspect Ratio (MAR) measures mouth opening, a possible sign of yawning.",
+        ],
+      },
+      {
+        label: "CNN input",
+        items: [
+          "Each eye region is cropped, converted to grayscale and resized to 64 × 64 pixels.",
+          "If a crop extends outside the frame or is less than eight pixels wide, the module returns no image for that eye.",
+        ],
+      },
+    ],
+    stack: ["Python", "OpenCV", "MediaPipe", "NumPy"],
+  },
   {
     id: "rag-chatbot",
-    number: "01",
     title: "Intelligent RAG-Based Chatbot",
     categories: ["Artificial Intelligence", "Full-Stack Development", "Security"],
     visual: "rag",
@@ -194,11 +233,20 @@ export const projects: readonly Project[] = [
         ],
       },
     ],
-    stack: ["Python", "FastAPI", "React", "TypeScript", "Gemini API", "ChromaDB", "PostgreSQL", "JWT", "bcrypt"],
+    stack: [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Gemini API",
+      "ChromaDB",
+      "PostgreSQL",
+      "JWT",
+      "bcrypt",
+    ],
   },
   {
     id: "web-security-audit",
-    number: "02",
     title: "Web Application Security Audit & Penetration Testing",
     categories: ["Cybersecurity", "Offensive Security"],
     visual: "audit",
@@ -228,7 +276,6 @@ export const projects: readonly Project[] = [
   },
   {
     id: "pqc-weakness-detection",
-    number: "03",
     title: "AI-Based Post-Quantum Cryptography Weakness Detection",
     categories: ["Artificial Intelligence", "Cybersecurity", "Research"],
     visual: "pqc",
@@ -243,7 +290,6 @@ export const projects: readonly Project[] = [
   },
   {
     id: "active-directory",
-    number: "04",
     title: "Active Directory Infrastructure",
     categories: ["Infrastructure Security", "System Administration"],
     visual: "directory",
@@ -270,7 +316,6 @@ export const projects: readonly Project[] = [
   },
   {
     id: "cloud-access-governance",
-    number: "05",
     title: "Cloud Access Governance with AWS & LocalStack",
     categories: ["Cloud Security", "DevOps"],
     visual: "cloud",
@@ -283,14 +328,29 @@ export const projects: readonly Project[] = [
     groups: [
       {
         label: "Services and tools",
-        items: ["AWS S3.", "AWS Lambda.", "DynamoDB.", "AWS IAM.", "LocalStack.", "AWS CLI.", "Python / boto3."],
+        items: [
+          "AWS S3.",
+          "AWS Lambda.",
+          "DynamoDB.",
+          "AWS IAM.",
+          "LocalStack.",
+          "AWS CLI.",
+          "Python / boto3.",
+        ],
       },
     ],
-    stack: ["AWS S3", "AWS Lambda", "DynamoDB", "AWS IAM", "LocalStack", "AWS CLI", "Python / boto3"],
+    stack: [
+      "AWS S3",
+      "AWS Lambda",
+      "DynamoDB",
+      "AWS IAM",
+      "LocalStack",
+      "AWS CLI",
+      "Python / boto3",
+    ],
   },
   {
     id: "incident-management",
-    number: "06",
     title: "IT Incident Management Platform",
     categories: ["Full-Stack Development", "IAM", "Microservices"],
     visual: "microservices",
@@ -318,7 +378,6 @@ export const projects: readonly Project[] = [
   },
   {
     id: "eco-campus",
-    number: "07",
     title: "Eco-Responsible Campus & AI",
     categories: ["Web Development", "Artificial Intelligence"],
     visual: "campus",
@@ -333,7 +392,6 @@ export const projects: readonly Project[] = [
   },
   {
     id: "internship-management",
-    number: "08",
     title: "Internship Management Platform",
     categories: ["Database Engineering", "Backend"],
     visual: "relational",
@@ -344,11 +402,19 @@ export const projects: readonly Project[] = [
       "Designed a relational database solution for internship management with advanced database features and decision-support dashboards.",
     ],
     groups: [],
-    stack: ["Oracle", "PostgreSQL", "PL/SQL", "Triggers", "Stored procedures", "Views", "Roles", "Dashboards"],
+    stack: [
+      "Oracle",
+      "PostgreSQL",
+      "PL/SQL",
+      "Triggers",
+      "Stored procedures",
+      "Views",
+      "Roles",
+      "Dashboards",
+    ],
   },
   {
     id: "hospital-nosql",
-    number: "09",
     title: "NoSQL Hospital Management Database",
     categories: ["Database Engineering", "NoSQL"],
     visual: "document",
@@ -362,6 +428,11 @@ export const projects: readonly Project[] = [
     stack: ["MongoDB", "NoSQL", "Database modeling", "Aggregation and statistics"],
   },
 ];
+
+export const projects: readonly Project[] = projectEntries.map((project, index) => ({
+  ...project,
+  number: String(index + 1).padStart(2, "0"),
+}));
 
 export const labs = {
   description:
@@ -410,13 +481,20 @@ export const labs = {
 export const ctf = {
   intro:
     "CTF competitions are an important part of my technical development. They sharpen analytical thinking, problem-solving, vulnerability investigation, and practical cybersecurity skills under real constraints.",
-  event: "CSIA CTF 2026",
-  team: "chyataa122",
-  rankings: [
-    { label: "Team ranking", value: "6", suffix: "th" },
-    { label: "Individual ranking", value: "4", suffix: "th" },
+  online: [
+    { name: "picoCTF · CyLab", logo: "/cylab.svg", url: "https://cylabacademy.org/" },
+    { name: "Hackfury", logo: "/hackfury.png", url: "https://www.hackfury.com/" },
   ],
-  develops: ["Analytical thinking", "Problem-solving", "Vulnerability investigation", "Practical cybersecurity skills"],
+  inPerson: [
+    { event: "CSIA CTF 2026", team: "chyataa122", result: "6th place" },
+    { event: "MATEEC", team: "Umbra", result: "11th place" },
+  ],
+  develops: [
+    "Analytical thinking",
+    "Problem-solving",
+    "Vulnerability investigation",
+    "Practical cybersecurity skills",
+  ],
 } as const;
 
 export const certifications = [
@@ -425,6 +503,7 @@ export const certifications = [
     title: "Cybersecurity Fundamentals",
     issuer: "IBM SkillsBuild",
     icon: "ibm",
+    credlyUrl: "https://www.credly.com/badges/e578356a-6760-42a5-8bef-f0d42c28f5f5/public_url",
     recipient: "Sofyan Meziane",
   },
   {
@@ -432,6 +511,7 @@ export const certifications = [
     title: "Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy",
     icon: "cisco",
+    credlyUrl: "https://www.credly.com/badges/7ae8091e-c538-4ec9-91a0-0349a379d99e/public_url",
     recipient: "Sofyan Meziane",
   },
 ] as const;
