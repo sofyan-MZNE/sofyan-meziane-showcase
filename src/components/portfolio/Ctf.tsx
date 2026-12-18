@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ArrowUpRight, Globe, MapPin } from "lucide-react";
+import { ArrowUpRight, Globe, Linkedin, MapPin } from "lucide-react";
 
 import { ctf } from "@/data/portfolio";
 
@@ -63,19 +63,30 @@ export function Ctf() {
             In-person CTFs
           </h3>
           <ul className="divide-y divide-line">
-            {ctf.inPerson.map(({ event, team, result }) => (
-              <li
-                key={event}
-                className="flex min-h-24 flex-wrap items-center justify-between gap-2 py-4"
-              >
-                <div>
-                  <h4 className="text-lg font-semibold lg:text-xl">{event}</h4>
-                  <p className="mt-1 text-sm text-muted-foreground">Team {team}</p>
-                </div>
-                <p className="font-display text-lg font-semibold text-violet-soft lg:text-xl">
-                  <span className="sr-only">Team ranking </span>
-                  {result}
-                </p>
+            {ctf.inPerson.map(({ event, team, result, linkedinUrl }) => (
+              <li key={event}>
+                <a
+                  href={linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex min-h-24 flex-col justify-center gap-2 rounded-lg py-4 transition-colors hover:text-cyan focus-visible:text-cyan"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="text-lg font-semibold text-balance lg:text-xl">{event}</h4>
+                    <span className="flex shrink-0 items-center gap-1 text-cyan">
+                      <Linkedin aria-hidden="true" className="size-4" />
+                      <ArrowUpRight aria-hidden="true" className="size-4" />
+                      <span className="sr-only">View LinkedIn post (opens in a new tab)</span>
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                    <p className="text-sm text-muted-foreground">Team {team}</p>
+                    <p className="font-display font-semibold text-violet-soft">
+                      <span className="sr-only">Team ranking </span>
+                      {result}
+                    </p>
+                  </div>
+                </a>
               </li>
             ))}
           </ul>

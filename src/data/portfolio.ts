@@ -486,8 +486,18 @@ export const ctf = {
     { name: "Hackfury", logo: "/hackfury.png", url: "https://www.hackfury.com/" },
   ],
   inPerson: [
-    { event: "CSIA CTF 2026", team: "chyataa122", result: "6th place" },
-    { event: "Matecc hackathon 2026", team: "Umbra", result: "11th place" },
+    {
+      event: "CSIA CTF 2026",
+      linkedinUrl: "https://lnkd.in/p/eBtMXdiF",
+      team: "chyataa122",
+      result: "6th place",
+    },
+    {
+      event: "Matecc hackathon 2026",
+      linkedinUrl: "https://lnkd.in/p/eK8RqRRs",
+      team: "Umbra",
+      result: "11th place",
+    },
   ],
   develops: [
     "Analytical thinking",
