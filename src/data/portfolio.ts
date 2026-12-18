@@ -487,7 +487,7 @@ export const ctf = {
   ],
   inPerson: [
     { event: "CSIA CTF 2026", team: "chyataa122", result: "6th place" },
-    { event: "MATEEC", team: "Umbra", result: "11th place" },
+    { event: "Matecc hackathon 2026", team: "Umbra", result: "11th place" },
   ],
   develops: [
     "Analytical thinking",
